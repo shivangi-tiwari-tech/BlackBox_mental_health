@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5f2" />
+    <meta
+      name="description"
+      content="BLACKBOX notices your digital rhythms and shares one thoughtful weekly reflection."
+    />
+    <title>BLACKBOX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="auth-screen" id="auth-screen" aria-label="BLACKBOX account access">
+      <a class="brand auth-brand" href="#" aria-label="BLACKBOX home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>BLACKBOX</span>
+      </a>
+      <main class="auth-main">
+        <div class="auth-intro">
+          <p class="eyebrow">A GENTLER KIND OF SELF-AWARENESS</p>
+          <h1 id="auth-title">Welcome <em>back.</em></h1>
+          <p class="subheading" id="auth-subtitle">Sign in to your private space.</p>
+        </div>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <label class="form-field">
+            <span>Email address</span>
+            <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <small class="field-error" id="login-email-error"></small>
+          </label>
+          <label class="form-field">
+            <span>Password</span>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <small class="field-error" id="login-password-error"></small>
+          </label>
+          <p class="form-message" id="login-message" role="alert" aria-live="polite"></p>
+          <button class="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <p class="auth-switch">New to BLACKBOX? <button type="button" data-auth-mode="signup">Create an account</button></p>
+        </form>
+
+        <form class="auth-form" id="signup-form" novalidate hidden>
+          <label class="form-field">
+            <span>Your name</span>
+            <input id="signup-name" name="name" type="text" autocomplete="name" placeholder="What should we call you?" required maxlength="60" />
+            <small class="field-error" id="signup-name-error"></small>
+          </label>
+          <label class="form-field">
+            <span>Email address</span>
+            <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <small class="field-error" id="signup-email-error"></small>
+          </label>
+          <label class="form-field">
+            <span>Password</span>
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="Create a strong password" required minlength="8" />
+            <small class="field-hint">At least 8 characters, including an uppercase letter, a lowercase letter, and a number.</small>
+            <small class="field-error" id="signup-password-error"></small>
+          </label>
+          <label class="form-field">
+            <span>Confirm password</span>
+            <input id="signup-confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Enter your password again" required />
+            <small class="field-error" id="signup-confirm-error"></small>
+          </label>
+          <label class="consent-field">
+            <input id="signup-consent" name="consent" type="checkbox" required />
+            <span>I understand BLACKBOX is a preview and does not collect phone activity.</span>
+          </label>
+          <small class="field-error consent-error" id="signup-consent-error"></small>
+          <p class="form-message" id="signup-message" role="alert" aria-live="polite"></p>
+          <button class="auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+          <p class="auth-switch">Already have an account? <button type="button" data-auth-mode="login">Sign in</button></p>
+        </form>
+
+        <p class="auth-demo-note"><span aria-hidden="true">⌑</span> Demo only · Details are not sent to a server or saved after reload.</p>
+      </main>
+    </section>
+
+    <div class="app-shell" id="app-shell" hidden>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="BLACKBOX home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>BLACKBOX</span>
+        </a>
+        <button class="avatar-button" type="button" aria-label="Open your privacy settings" data-page="privacy">
+          <span id="avatar-initial">B</span>
+          <i aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <main>
+        <section class="page active" id="today-page" aria-labelledby="greeting">
+          <div class="greeting-row">
+            <div>
+              <p class="eyebrow" id="today-date">YOUR WEEK, AT A GLANCE</p>
+              <h1 id="greeting">A little more <em>aware.</em></h1>
+              <p class="subheading">Your week, gently understood, <span id="user-name">friend</span>.</p>
+            </div>
+            <div class="week-chip"><span class="live-dot"></span><span id="week-label">THIS WEEK</span></div>
+          </div>
+
+          <article class="insight-card">
+            <div class="insight-topline">
+              <div class="insight-label"><span class="sparkle" aria-hidden="true">✳</span> WEEKLY MIRROR · PREVIEW</div>
+              <span class="new-pill">NEW</span>
+            </div>
+            <p class="insight-copy">
+              Your phone use gets a little more <strong>stop-and-start</strong> on Thursday afternoons.
+              That could be a good moment to take a breath.
+            </p>
+            <div class="insight-divider"></div>
+            <div class="insight-bottom">
+              <div class="insight-meta">
+                <span class="meta-icon" aria-hidden="true">↗</span>
+                <span>A pattern, not a diagnosis</span>
+              </div>
+              <button class="text-button" type="button" id="why-button" aria-expanded="false">
+                See why <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="why-details" id="why-details" hidden>
+              We noticed more frequent app switching and pauses while typing on Thursday afternoons
+              compared with your usual pattern. This is a gentle observation—not a measure of your
+              mental health.
+            </div>
+          </article>
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE BIGGER PICTURE</p>
+              <h2>Your rhythms</h2>
+            </div>
+            <button type="button" class="icon-button" aria-label="View all patterns" data-page="insights">
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <article class="rhythm-card">
+            <div class="rhythm-card-header">
+              <div>
+                <span class="chart-title">Daily phone rhythm</span>
+                <span class="chart-caption">A little less scattered this week</span>
+              </div>
+              <span class="trend-badge"><span aria-hidden="true">↘</span> 12%</span>
+            </div>
+            <div class="chart" role="img" aria-label="Illustrative weekly rhythm, highest on Thursday">
+              <div class="chart-gridline line-one"></div>
+              <div class="chart-gridline line-two"></div>
+              <div class="chart-gridline line-three"></div>
+              <div class="chart-bars">
+                <div class="bar-wrap"><div class="bar" style="--height: 43%"></div><span>M</span></div>
+                <div class="bar-wrap"><div class="bar" style="--height: 59%"></div><span>T</span></div>
+                <div class="bar-wrap"><div class="bar" style="--height: 48%"></div><span>W</span></div>
+                <div class="bar-wrap highlighted"><div class="bar" style="--height: 85%"></div><span>T</span></div>
+                <div class="bar-wrap"><div class="bar" style="--height: 53%"></div><span>F</span></div>
+                <div class="bar-wrap"><div class="bar" style="--height: 35%"></div><span>S</span></div>
+                <div class="bar-wrap"><div class="bar" style="--height: 28%"></div><span>S</span></div>
+              </div>
+            </div>
+            <div class="chart-footnote"><span class="legend-dot"></span> App switching &amp; typing rhythm</div>
+          </article>
+
+          <div class="section-heading signals-heading">
+            <div>
+              <p class="eyebrow">QUIETLY NOTICING</p>
+              <h2>Your signals</h2>
+            </div>
+            <span class="privacy-note"><span aria-hidden="true">⌑</span> Private to you</span>
+          </div>
+          <div class="signal-list">
+            <div class="signal-row">
+              <span class="signal-icon lilac" aria-hidden="true">⌨</span>
+              <span class="signal-text"><strong>Typing rhythm</strong><small>Pauses &amp; corrections</small></span>
+              <span class="signal-status">Sample</span>
+              <span class="signal-chevron" aria-hidden="true">›</span>
+            </div>
+            <div class="signal-row">
+              <span class="signal-icon mint" aria-hidden="true">↗</span>
+              <span class="signal-text"><strong>App switching</strong><small>Changes in focus</small></span>
+              <span class="signal-status">Sample</span>
+              <span class="signal-chevron" aria-hidden="true">›</span>
+            </div>
+            <div class="signal-row">
+              <span class="signal-icon peach" aria-hidden="true">◉</span>
+              <span class="signal-text"><strong>Unlock rhythm</strong><small>How often you check in</small></span>
+              <span class="signal-status">Sample</span>
+              <span class="signal-chevron" aria-hidden="true">›</span>
+            </div>
+          </div>
+          <p class="demo-note">Preview data · No phone activity is being collected</p>
+        </section>
+
+        <section class="page" id="insights-page" aria-labelledby="insights-title" hidden>
+          <div class="page-intro">
+            <p class="eyebrow">A GENTLER KIND OF DATA</p>
+            <h1 id="insights-title">Patterns, <em>not scores.</em></h1>
+            <p class="subheading">One small reflection at a time. Never a grade.</p>
+          </div>
+          <article class="insight-card detail-insight">
+            <div class="insight-topline">
+              <div class="insight-label"><span class="sparkle" aria-hidden="true">✳</span> THIS WEEK · PREVIEW</div>
+            </div>
+            <p class="insight-copy">
+              Your phone use gets a little more <strong>stop-and-start</strong> on Thursday afternoons.
+              That could be a good moment to take a breath.
+            </p>
+            <div class="insight-divider"></div>
+            <div class="insight-meta"><span class="meta-icon" aria-hidden="true">↗</span><span>A pattern, not a diagnosis</span></div>
+          </article>
+          <h2 class="subsection-title">What we noticed</h2>
+          <div class="observation-list">
+            <article class="observation">
+              <span class="observation-number">01</span>
+              <div><strong>More starts, more stops</strong><p>App switching was a little more frequent on Thursday afternoon than your weekly average.</p></div>
+            </article>
+            <article class="observation">
+              <span class="observation-number">02</span>
+              <div><strong>A quieter weekend</strong><p>Your phone activity eased over the weekend. Your pace looked different from weekdays.</p></div>
+            </article>
+          </div>
+          <div class="gentle-reminder"><span aria-hidden="true">♡</span><p>This is just a reflection. You know your own experience better than any pattern ever could.</p></div>
+          <p class="demo-note">Preview data · Your weekly reflection arrives every Monday</p>
+        </section>
+
+        <section class="page" id="privacy-page" aria-labelledby="privacy-title" hidden>
+          <div class="page-intro">
+            <p class="eyebrow">YOUR SPACE, YOUR RULES</p>
+            <h1 id="privacy-title">Privacy comes <em>first.</em></h1>
+            <p class="subheading">BLACKBOX is designed to notice patterns, not read your life.</p>
+          </div>
+          <article class="privacy-status-card">
+            <div class="privacy-orb" aria-hidden="true"><span>⌑</span></div>
+            <div><span class="status-kicker">MONITORING STATUS</span><strong id="monitoring-label">Paused in this preview</strong><small>No activity is being collected</small></div>
+            <span class="status-dot"></span>
+          </article>
+          <h2 class="subsection-title">Your controls</h2>
+          <div class="settings-list">
+            <div class="setting-row">
+              <div class="setting-copy"><strong>Passive patterns</strong><small>Notice typing, switching &amp; unlock rhythms</small></div>
+              <button class="toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle passive patterns" id="monitor-toggle"><span></span></button>
+            </div>
+            <div class="setting-row">
+              <div class="setting-copy"><strong>Weekly reflection</strong><small>One plain-English insight, once a week</small></div>
+              <span class="setting-check" aria-label="Enabled">✓</span>
+            </div>
+          </div>
+          <article class="privacy-promise">
+            <span class="promise-icon" aria-hidden="true">✳</span>
+            <div><strong>Your words stay yours.</strong><p>This concept uses interaction patterns only. It does not read message content, capture keystrokes, or make mental health diagnoses.</p></div>
+          </article>
+          <button type="button" class="delete-button" id="clear-data">Clear preview data</button>
+          <button type="button" class="sign-out-button" id="sign-out">Sign out</button>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item active" type="button" data-page="today" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">⌂</span><span>Today</span>
+        </button>
+        <button class="nav-item" type="button" data-page="insights">
+          <span class="nav-icon" aria-hidden="true">◷</span><span>Patterns</span>
+        </button>
+        <button class="nav-item" type="button" data-page="privacy">
+          <span class="nav-icon" aria-hidden="true">⌑</span><span>Privacy</span>
+        </button>
+      </nav>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
